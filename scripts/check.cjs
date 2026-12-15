@@ -49,7 +49,7 @@ const chrome = process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Ap
       assert.equal(await page.locator('.sc-calendar').count(),7);
       assert.equal(await page.locator('#stay-form').count(),0);
       assert.equal(await page.locator('.sc-unit-card').count(), 7);
-      await page.locator('[data-detail="unidad-1"]').click();
+      await page.locator('#unidad-1 [data-open-stay]').click();
       assert.equal(await page.locator('#unit-dialog').evaluate(e=>e.open),true);
       assert.equal(await page.locator('#unit-dialog-title').innerText(),'Cabaña 1');
       await page.locator('#close-unit').click();

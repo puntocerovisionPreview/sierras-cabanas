@@ -33,6 +33,8 @@ Las noches disponibles aparecen en verde claro, las ocupadas con trama terracota
 
 Debajo del calendario indica adultos, menores, sus edades y una consulta opcional. La web comprueba que todas las noches estén libres y habilita el botón WhatsApp sólo si puede consultar ese alojamiento. Si está cargada una capacidad máxima confirmada, también la respeta; si no, se pide confirmar capacidad con el complejo. Una ocupación impide consultar esa estadía; no hace desaparecer la ficha ni sus fotos. El huésped puede cambiar las fechas en el mismo lugar.
 
+En celular, una barra inferior acompaña esos pasos: **Elegir fechas**, **Continuar · mi grupo** y **Consultar por WhatsApp**. El calendario y los campos tienen controles de mayor tamaño para el tacto; las fotos se recorren deslizando. Al indicar menores, es obligatorio completar sus edades antes de preparar el mensaje.
+
 Antes de abrir el mensaje, el servidor vuelve a comprobar que siga disponible. El mensaje incluye alojamiento, fechas, noches, adultos, menores y edades, además de las observaciones que haya escrito. No se envía ningún mensaje automáticamente.
 
 Una búsqueda o una consulta **no reserva ni bloquea fechas**. Ustedes informan precio y condiciones y confirman por WhatsApp. Después registran el período ocupado en el panel.
