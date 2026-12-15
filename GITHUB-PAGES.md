@@ -13,7 +13,7 @@ npm run build:pages
 npm run check:pages
 ```
 
-El generador usa assets/data/catalogo-demo.json, con datos públicos. En la computadora de desarrollo puede actualizarlo mediante el exportador PHP. En GitHub Actions usa el JSON ya versionado, sin acceder a bases o claves.
+El generador usa assets/data/catalogo-demo.json, con datos públicos. En la computadora de desarrollo puede actualizarlo mediante el exportador PHP. En GitHub Actions usa el JSON ya versionado y lo incluye en el módulo de la muestra, sin una petición adicional para cargar las fichas ni acceso a bases o claves.
 
 La carpeta generada site-preview está ignorada por Git y contiene únicamente la muestra pública. No incluye PHP, contraseñas, bases, sesiones, investigaciones o archivos del cliente. El flujo .github/workflows/pages.yml genera el sitio y publica sólo esa carpeta.
 

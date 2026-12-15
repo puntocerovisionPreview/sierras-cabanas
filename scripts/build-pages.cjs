@@ -13,8 +13,15 @@ if(!fs.existsSync(publicCatalog))throw Error('Falta assets/data/catalogo-demo.js
 fs.mkdirSync(out,{recursive:true});
 // No copia app/, api/, private/, scripts/, investigaciones, licencias de compra o bases.
 fs.cpSync(path.join(root,'assets'),path.join(out,'assets'),{recursive:true,filter:src=>!src.endsWith('.png')||!src.includes(path.join('images','mejoradas'))});
+// La muestra incluye el catálogo público en el módulo: evita otra petición al abrir.
+const demoPath=path.join(out,'assets/js/demo-pages.js');
+const demoSource=fs.readFileSync(demoPath,'utf8');
+const bundledCatalog=JSON.stringify(JSON.parse(fs.readFileSync(publicCatalog,'utf8')));
+const demoBuilt=demoSource.replace(/const catalog=fetch[^\n]+;/,()=> 'const catalog=Promise.resolve('+bundledCatalog+');');
+if(demoBuilt===demoSource)throw Error('No se pudo incluir el catálogo público en la muestra.');
+fs.writeFileSync(demoPath,demoBuilt);
 let html=fs.readFileSync(path.join(root,'index.html'),'utf8');
-html=html.replace('<script src="assets/js/alojamientos.js','<script src="assets/js/demo-pages.js" defer></script>\n  <script src="assets/js/alojamientos.js');
+html=html.replace('<script src="assets/js/alojamientos.js','<script src="assets/js/demo-pages.js?v=2" defer></script>\n  <script src="assets/js/alojamientos.js');
 html=html.replaceAll('href="/"','href="./"');
 html=html.replace('</head>','<meta name="robots" content="noindex,nofollow">\n<link rel="stylesheet" href="assets/css/demo-pages.css">\n</head>');
 html=html.replace('<body class="sierras">','<body class="sierras"><aside class="sc-demo-notice">VISTA DE DISEÑO · Las fechas de esta muestra no indican disponibilidad real.</aside>');
