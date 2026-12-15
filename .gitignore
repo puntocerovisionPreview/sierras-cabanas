@@ -1,0 +1,17 @@
+node_modules/
+.preview/
+*.log
+.tools/
+private/
+tests/.state/
+site-preview/
+entrega/
+investigacion/
+material/
+referencias/
+*.zip
+*.sqlite*
+.env
+.env.*
+!.env.example
+assets/images/mejoradas/*.png

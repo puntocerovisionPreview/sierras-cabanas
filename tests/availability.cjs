@@ -1,0 +1,108 @@
+/* Pruebas de integración con una base aislada. Nunca usan private/sierras.sqlite. */
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),crypto=require('node:crypto');
+const {request,chromium}=require('playwright-core');
+const root=path.resolve(__dirname,'..'),testDir=path.join(__dirname,'.state',Date.now()+'-'+crypto.randomBytes(4).toString('hex'));
+fs.mkdirSync(testDir,{recursive:true});
+const base='http://127.0.0.1:4181',config=path.join(testDir,'config.php'),password=crypto.randomBytes(18).toString('hex');
+const env={...process.env,SIERRAS_CONFIG:config,SIERRAS_BASE_URL:base,SIERRAS_ADMIN_PASSWORD:password,PORT:'4181',BACKEND_PORT:'4182'};
+const php=path.join(root,'.tools/php/php.exe'),phpArgs=['-n','-d','extension_dir='+path.join(root,'.tools/php/ext'),'-d','extension=pdo_sqlite','-d','extension=pdo_mysql'];
+cp.execFileSync(php,[...phpArgs,'scripts/setup.php'],{cwd:root,env,windowsHide:true,stdio:'pipe'});
+const testPublic=path.join(testDir,'public');fs.mkdirSync(path.join(testPublic,'assets/images/catalogo'),{recursive:true});
+const initialPhotos=JSON.parse(fs.readFileSync(path.join(root,'app/catalog-seed.json'),'utf8'))[0].photos;for(const image of initialPhotos){const target=path.join(testPublic,image);fs.mkdirSync(path.dirname(target),{recursive:true});fs.copyFileSync(path.join(root,image),target);}
+cp.execFileSync(php,[...phpArgs,'-r','$file=$argv[1];$c=require $file;$c["public_root"]=$argv[2];file_put_contents($file,"<?php return ".var_export($c,true).";");',config,testPublic],{cwd:root,env,windowsHide:true,stdio:'pipe'});
+const log=fs.openSync(path.join(testDir,'server.log'),'a');
+const server=cp.spawn(process.execPath,['scripts/preview.cjs'],{cwd:root,env,windowsHide:true,stdio:['ignore',log,log]});
+const results=[];let browser,admin,guest;
+const fillDate=async(locator,value)=>locator.evaluate((el,value)=>{el.value=value;el.dispatchEvent(new Event('input',{bubbles:true}))},value);
+const day=n=>{let d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+(async()=>{try{
+  for(let i=0;i<70;i++){try{let r=await fetch(base+'/api/index.php?action=catalog');if(r.ok)break}catch{}await new Promise(r=>setTimeout(r,100))}
+  admin=await request.newContext({baseURL:base});guest=await request.newContext({baseURL:base});let csrf='';
+  async function call(context,action,{method='GET',data,headers={}}={}){let opts={method,headers:method==='GET'?headers:{Origin:base,'X-CSRF-Token':csrf,...headers}};if(data)opts.data=data;return context.fetch('/api/index.php?action='+action,opts)}
+  async function ok(response,status=200){assert.equal(response.status(),status,await response.text());return response.json()}
+  for(const file of ['/private/config.php','/app/bootstrap.php','/assets/..%2fprivate/config.php','/assets/..%5cprivate/config.php'])assert.equal((await guest.get(file)).status(),404);
+  let catalog=await ok(await call(guest,'catalog'));assert.equal(catalog.units.length,7);assert.equal(catalog.availability_ready,false);assert.ok(catalog.units.every(u=>u.photos.length>0));results.push('Siete alojamientos reales; disponibilidad inicialmente en pausa; archivos privados fuera del servidor público.');
+  const dates={arrival:day(40),departure:day(43),adults:2,children:0};
+  let query=new URLSearchParams(dates);
+  await ok(await call(guest,'availability&'+query),503);
+  const paused=await ok(await call(guest,'calendar&'+new URLSearchParams({unit_id:'unidad-1',month:dates.arrival.slice(0,7)})));assert.equal(paused.ready,false);assert.deepEqual(paused.occupied,[]);
+  await ok(await call(guest,'dashboard'),401);
+  let session=await ok(await call(admin,'session'));csrf=session.csrf;
+  await ok(await call(admin,'login',{method:'POST',data:{password},headers:{'X-CSRF-Token':'incorrecto'}}),403);
+  let logged=await ok(await call(admin,'login',{method:'POST',data:{password}}));csrf=logged.csrf;
+  let dashboard=await ok(await call(admin,'dashboard'));assert.equal(dashboard.units.length,7);assert.equal(dashboard.blocks.length,0);
+  await ok(await call(admin,'ready',{method:'POST',data:{ready:true,reviewed:false}}),422);
+  await ok(await call(admin,'ready',{method:'POST',data:{ready:true,reviewed:true}}));
+  await ok(await call(admin,'block',{method:'POST',data:{unit_id:'unidad-1',arrival:day(40),departure:day(43)},headers:{Origin:'https://otro-sitio.example'}}),403);
+  await ok(await call(admin,'block',{method:'POST',data:{unit_id:'unidad-1',arrival:'2027-02-30',departure:'2027-03-05'}}),422);
+  let block=await ok(await call(admin,'block',{method:'POST',data:{unit_id:'unidad-1',arrival:day(40),departure:day(43),note:'Referencia privada <ejemplo>'}}),201);
+  const calendar=await ok(await call(guest,'calendar&'+new URLSearchParams({unit_id:'unidad-1',month:dates.arrival.slice(0,7)})));assert.equal(calendar.ready,true);assert.ok(calendar.occupied.length);assert.deepEqual(Object.keys(calendar.occupied[0]).sort(),['arrival','departure']);assert.ok(!JSON.stringify(calendar).includes('Referencia privada'));
+  await ok(await call(guest,'calendar&unit_id=unidad-1&month=2027-13'),422);await ok(await call(guest,'calendar&unit_id=no-existe&month='+dates.arrival.slice(0,7)),404);
+  let found=await ok(await call(guest,'availability&'+query));assert.ok(!found.units.some(u=>u.id==='unidad-1'));assert.equal(found.units.length,6);assert.ok(!JSON.stringify(found).includes('Referencia privada'));
+  let atCheckout=await ok(await call(guest,'availability&'+new URLSearchParams({...dates,arrival:day(43),departure:day(44)})));assert.ok(atCheckout.units.some(u=>u.id==='unidad-1'));
+  let before=await ok(await call(guest,'availability&'+new URLSearchParams({...dates,arrival:day(39),departure:day(40)})));assert.ok(before.units.some(u=>u.id==='unidad-1'));
+  for(let [a,z]of [[39,41],[42,44],[41,42],[39,44]]){let r=await ok(await call(guest,'availability&'+new URLSearchParams({...dates,arrival:day(a),departure:day(z)})));assert.ok(!r.units.some(u=>u.id==='unidad-1'))}
+  await ok(await call(admin,'block',{method:'POST',data:{unit_id:'unidad-1',arrival:day(42),departure:day(44)}}),409);
+  await ok(await call(admin,'block',{method:'POST',data:{id:block.id,version:0,unit_id:'unidad-1',arrival:day(40),departure:day(44)}}),409);
+  results.push('Cruces completos y parciales excluidos; salida exclusiva y períodos adyacentes correctos; referencias privadas ocultas.');
+  await ok(await call(guest,'inquiry',{method:'POST',data:{...dates,unit_id:'unidad-1'}}),409);
+  let inquiry=await ok(await call(guest,'inquiry',{method:'POST',data:{...dates,unit_id:'unidad-2',children:2,ages:'4 y 8 años',notes:'Prueba local'}}));
+  let url=new URL(inquiry.whatsapp_url);assert.equal(url.hostname,'wa.me');assert.equal(url.pathname,'/5493515172571');assert.match(url.searchParams.get('text'),/Cabaña 2/);assert.match(url.searchParams.get('text'),/4 y 8 años/);assert.equal((await ok(await call(admin,'dashboard'))).blocks.length,1);
+  results.push('La consulta genera WhatsApp y no crea reservas ni bloquea fechas.');
+  browser=await chromium.launch({executablePath:'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',headless:true});
+  const page=await browser.newPage({viewport:{width:390,height:844}});let errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(base,{waitUntil:'networkidle'});assert.equal(await page.locator('.sc-unit-card').count(),7);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390);
+  assert.equal(await page.locator('.sc-calendar').count(),7);assert.equal(await page.locator('#stay-form').count(),0);
+  const card1=page.locator('[data-unit="unidad-1"]'),card2=page.locator('[data-unit="unidad-2"]'),card3=page.locator('[data-unit="unidad-3"]');
+  await card1.locator('[data-open-stay]').click();const inquiry1=page.locator('#unit-modal-planner');
+  await fillDate(inquiry1.locator('[name=arrival]'),day(39));await inquiry1.locator('[data-day="'+day(40)+'"]').waitFor();
+  await page.waitForFunction(()=>!document.querySelector('#unit-modal-planner .sc-calendar').classList.contains('is-paused'));
+  assert.equal(await inquiry1.locator('[data-day="'+day(41)+'"]').evaluate(e=>e.classList.contains('is-occupied')),true);
+  // Una noche ocupada puede ser la salida, nunca una noche de la estadía.
+  await inquiry1.locator('[data-day="'+day(40)+'"]').click();await inquiry1.locator('.sc-stay-status.is-free').waitFor();assert.equal(await inquiry1.locator('[name=departure]').inputValue(),day(40));
+  await fillDate(inquiry1.locator('[name=departure]'),day(44));await inquiry1.locator('.sc-stay-status.is-error').waitFor();assert.equal(await inquiry1.locator('[type=submit]').isDisabled(),true);
+  await page.locator('#close-unit').click();assert.equal(await card1.locator('.sc-inline-stay').isVisible(),false);await card2.locator('[data-open-stay]').click();const inquiry2=page.locator('#unit-modal-planner');
+  await fillDate(inquiry2.locator('[name=arrival]'),dates.arrival);await fillDate(inquiry2.locator('[name=departure]'),dates.departure);await inquiry2.locator('.sc-stay-status.is-free').waitFor();
+  // Cambio entre la búsqueda y el botón de WhatsApp: la validación del servidor lo rechaza.
+  await ok(await call(admin,'block',{method:'POST',data:{unit_id:'unidad-2',arrival:day(40),departure:day(43)}}),201);
+  let outgoing=[];await page.route('https://wa.me/**',async route=>{outgoing.push(route.request().url());await route.fulfill({status:200,contentType:'text/html',body:'Consulta interceptada localmente; no se envió ningún mensaje.'})});
+  await inquiry2.locator('[type=submit]').click();await page.waitForFunction(()=>document.querySelector('#unit-modal-planner .sc-stay-status').textContent.includes('ya no está disponible'));assert.equal(outgoing.length,0);
+  await page.locator('#close-unit').click();
+  await card3.locator('[data-open-stay]').click();const inquiry3=page.locator('#unit-modal-planner');await fillDate(inquiry3.locator('[name=arrival]'),dates.arrival);await fillDate(inquiry3.locator('[name=departure]'),dates.departure);await inquiry3.locator('[name=children]').fill('2');await inquiry3.locator('[name=ages]').fill('4 y 8 años');await inquiry3.locator('.sc-extra-query summary').click();await inquiry3.locator('[name=notes]').fill('Vamos con mascota');await inquiry3.locator('.sc-stay-status.is-free').waitFor();await inquiry3.locator('[type=submit]').click();await page.waitForURL('https://wa.me/**');assert.equal(outgoing.length,1);const text=new URL(outgoing[0]).searchParams.get('text');for(const part of ['Cabaña 3','4 y 8 años','Vamos con mascota',dates.arrival,dates.departure])assert.ok(text.includes(part));
+  results.push('Siete calendarios dentro de las fichas: noches ocupadas, salida exclusiva, selección sin redirección y WhatsApp con fechas, grupo, edades y notas. Una ocupación nueva impide abrir WhatsApp.');
+  const boundary=new Date();boundary.setDate(1);boundary.setMonth(boundary.getMonth()+1);
+  const relative=(delta)=>{const d=new Date(boundary);d.setDate(d.getDate()+delta);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+  await page.goto(base,{waitUntil:'networkidle'});const card4=page.locator('[data-unit="unidad-4"]');
+  await card4.locator('[data-open-stay]').click();const inquiry4=page.locator('#unit-modal-planner');await fillDate(inquiry4.locator('[name=arrival]'),relative(-1));await inquiry4.locator('[data-month="1"]').click();await inquiry4.locator('[data-day="'+relative(1)+'"]:not(:disabled)').waitFor();await inquiry4.locator('[data-day="'+relative(1)+'"]').click();await inquiry4.locator('.sc-stay-status.is-free').waitFor();assert.equal(await inquiry4.locator('[name=arrival]').inputValue(),relative(-1));assert.equal(await inquiry4.locator('[name=departure]').inputValue(),relative(1));
+  await ok(await call(admin,'block',{method:'POST',data:{unit_id:'unidad-4',arrival:relative(-2),departure:relative(2),note:'No mostrar esta referencia'}}),201);
+  const clipped=await ok(await call(guest,'calendar&'+new URLSearchParams({unit_id:'unidad-4',month:relative(0).slice(0,7)})));assert.equal(clipped.occupied[0].arrival,relative(0));assert.equal(clipped.occupied[0].departure,relative(2));
+  await fillDate(inquiry4.locator('[name=departure]'),relative(3));await inquiry4.locator('.sc-stay-status.is-error').waitFor();assert.equal(await inquiry4.locator('[type=submit]').isDisabled(),true);
+  results.push('Estadía entre meses conserva ingreso y salida; un bloqueo que cruza el mes se muestra recortado y rechaza toda estadía superpuesta.');
+  const management=await browser.newPage({viewport:{width:390,height:844}});await management.goto(base+'/gestion/');await management.locator('#password').fill(password);await management.locator('#login-form button').click();await management.locator('#application').waitFor({state:'visible'});assert.equal(await management.locator('#calendar-unit option').count(),7);assert.equal(await management.evaluate(()=>document.documentElement.scrollWidth),390);
+  await management.locator('#calendar-unit').selectOption('unidad-4');await management.locator('#block-arrival').fill(day(50));await management.locator('#block-departure').fill(day(52));await management.locator('#block-note').fill('Prueba desde el panel');await management.locator('#block-form button[type="submit"]').click();await management.waitForFunction(()=>document.querySelector('#status').textContent.includes('guardado'));assert.match(await management.locator('#block-list').innerText(),/Prueba desde el panel/);
+  await management.locator('.period-row').filter({hasText:'Prueba desde el panel'}).locator('[data-edit]').click();await management.locator('#block-departure').fill(day(53));await management.locator('#block-form button[type="submit"]').click();await management.waitForFunction(()=>document.querySelector('#block-id').value==='');
+  management.on('dialog',d=>d.accept());await management.locator('.period-row').filter({hasText:'Prueba desde el panel'}).locator('[data-free]').click();await management.waitForFunction(()=>document.querySelector('#status').textContent.includes('liberado'));
+  await management.screenshot({path:path.join(testDir,'panel-mobile.png'),fullPage:true});results.push('Panel móvil: iniciar sesión, elegir unidad, guardar, editar y liberar período.');
+  dashboard=await ok(await call(admin,'dashboard'));let u=dashboard.units[2];
+  await ok(await call(admin,'unit',{method:'PUT',data:{...u,capacity:2,published:false}}));
+  await ok(await call(admin,'ready',{method:'POST',data:{ready:true,reviewed:true}}),422);
+  u=(await ok(await call(admin,'dashboard'))).units[2];await ok(await call(admin,'unit',{method:'PUT',data:{...u,published:true}}));await ok(await call(admin,'ready',{method:'POST',data:{ready:true,reviewed:true}}));
+  let withCapacity=await ok(await call(guest,'availability&'+new URLSearchParams({...dates,adults:3})));assert.ok(!withCapacity.units.some(u=>u.id==='unidad-3'));results.push('Ocultar una ficha pausa consultas; reactivación requiere revisión de las siete. Capacidad confirmada respetada.');
+  const photoInput=path.join(testDir,'photos');fs.mkdirSync(path.join(photoInput,'unidad-1'),{recursive:true});
+  fs.copyFileSync(path.join(root,'assets/images/catalogo/4140708069278613.jpg'),path.join(photoInput,'unidad-1/01.jpg'));
+  fs.copyFileSync(path.join(root,'assets/images/catalogo/6209085965859653.jpg'),path.join(photoInput,'unidad-1/02.jpg'));
+  cp.execFileSync(php,[...phpArgs,'scripts/import-photos.php',photoInput],{cwd:root,env,windowsHide:true,stdio:'pipe'});
+  let imported=(await ok(await call(admin,'dashboard'))).units[0];assert.equal(imported.photos.length,initialPhotos.length+2);
+  await ok(await call(admin,'unit',{method:'PUT',data:{...imported,photos:[],description:imported.description+' Revisión de prueba.'}}));
+  assert.equal((await ok(await call(admin,'dashboard'))).units[0].photos.length,initialPhotos.length+2);results.push('Importación por alojamiento conserva originales, evita duplicados y no pierde fotos al editar una ficha.');
+  await page.route('**/assets/images/unidades/**',async route=>{const relative=new URL(route.request().url()).pathname;const testFile=path.join(testPublic,relative);const file=fs.existsSync(testFile)?testFile:path.join(root,relative);await route.fulfill({path:file})});
+  await page.goto(base,{waitUntil:'networkidle'});const importedCard=page.locator('[data-unit="unidad-1"]');assert.equal(await importedCard.locator('[data-thumb]').count(),imported.photos.length);const initialPhoto=await importedCard.locator('.sc-unit-cover').getAttribute('src');await importedCard.locator('[data-photo="1"]').click();assert.notEqual(await importedCard.locator('.sc-unit-cover').getAttribute('src'),initialPhoto);await importedCard.locator('[data-thumb="'+(imported.photos.length-1)+'"]').click();await importedCard.locator('[data-enlarge]').click();assert.equal(await page.locator('#unit-photo-count').innerText(),imported.photos.length+' / '+imported.photos.length);await page.locator('#unit-prev').click();assert.equal(await page.locator('#unit-photo-count').innerText(),(imported.photos.length-1)+' / '+imported.photos.length);await page.locator('#unit-modal-planner [data-pick-date=arrival]').click();assert.equal(await page.locator('#unit-dialog').evaluate(e=>e.open),true);assert.equal(await page.locator('#unit-modal-planner form').count(),1);await page.locator('#close-unit').click();assert.equal(await importedCard.locator('form').count(),1);assert.equal(await importedCard.locator('.sc-inline-stay').isVisible(),false);assert.equal(new URL(page.url()).pathname,'/');results.push('Galería de cada ficha usa todas las fotos importadas: miniaturas, flechas, ampliación y vuelta a su propio calendario.');
+  const backup=await ok(await call(admin,'backup'));assert.equal(backup.units.length,7);assert.ok(!JSON.stringify(backup).includes('admin_hash'));assert.ok(!JSON.stringify(backup).includes(password));
+  const second=await request.newContext({baseURL:base});let other=await ok(await call(second,'session'));let originalCsrf=csrf;csrf=other.csrf;let secondLogin=await ok(await call(second,'login',{method:'POST',data:{password}}));csrf=originalCsrf;
+  const newPassword=crypto.randomBytes(18).toString('hex');let changed=await ok(await call(admin,'password',{method:'POST',data:{current:password,password:newPassword}}));csrf=changed.csrf;
+  await ok(await call(second,'dashboard'),401);await second.dispose();results.push('Copia sin claves; cambiar la contraseña invalida otras sesiones.');
+  let blocks=(await ok(await call(admin,'dashboard'))).blocks;await ok(await call(admin,'block',{method:'DELETE',data:{id:blocks[0].id,version:0}}),409);await ok(await call(admin,'block',{method:'DELETE',data:{id:blocks[0].id,version:Number(blocks[0].version)}}));
+  assert.deepEqual(errors,[]);
+  const brute=await request.newContext({baseURL:base});csrf=(await ok(await call(brute,'session'))).csrf;for(let i=0;i<6;i++)await ok(await call(brute,'login',{method:'POST',data:{password:'Clave-equivocada-123'}}),401);await ok(await call(brute,'login',{method:'POST',data:{password:'Clave-equivocada-123'}}),429);await brute.dispose();results.push('Acceso protegido por sesión, origen, CSRF, versiones y límite de intentos.');
+  fs.writeFileSync(path.join(root,'.preview/availability-verification.json'),JSON.stringify({at:new Date().toISOString(),isolatedDatabase:true,results},null,2));console.log(results.join('\n'));
+}finally{if(browser)await browser.close();if(admin)await admin.dispose();if(guest)await guest.dispose();server.kill()}})().catch(e=>{console.error(e);process.exitCode=1});

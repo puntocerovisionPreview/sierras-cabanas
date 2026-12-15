@@ -1,0 +1,16 @@
+{
+  "name": "sierras-cabanas",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "preview": "node scripts/preview.cjs",
+    "check": "node scripts/check.cjs && node tests/availability.cjs",
+    "check:availability": "node tests/availability.cjs",
+    "build:pages": "node scripts/build-pages.cjs",
+    "check:pages": "node tests/pages.cjs"
+  },
+  "description": "Sitio personalizado de Sierras Cabañas sobre Hartfield",
+  "devDependencies": {
+    "playwright-core": "^1.57.0"
+  }
+}

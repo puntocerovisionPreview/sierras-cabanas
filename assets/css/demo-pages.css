@@ -1,0 +1,4 @@
+.sc-demo-notice{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:20;max-width:90vw;width:max-content;padding:9px 16px;background:#fffffff2;color:#486873;font:10px/1.6 Manrope,sans-serif;border-radius:3px;box-shadow:0 3px 25px #18384620;text-align:center;pointer-events:none}
+.sc-demo-calendar-note{font:10px/1.6 Manrope,sans-serif;color:#8c7648;background:#faf7ee;padding:9px 11px;margin-bottom:15px}
+.sierras .sc-stay-status.is-demo{color:#7d704d;background:#f5f1e4;padding:8px 10px}
+@media(max-width:600px){.sc-demo-notice{font-size:8px;padding:7px 12px;bottom:6px}}
