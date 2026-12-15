@@ -1,0 +1,64 @@
+/* Nombre, fotos, información y una sola acción por alojamiento. */
+.sierras .sc-brand{display:block;line-height:0}
+.sierras .sc-header .sc-brand img{width:86px;height:86px;background:#fff;object-fit:contain;mix-blend-mode:normal;border-radius:50%;padding:0}
+.sierras .sc-header.is-scrolled .sc-brand img{width:66px;height:66px}
+.sierras .sc-header.is-scrolled{background:#fffffff5;border-color:#e7edf0}
+.sierras .sc-footer-wordmark img{width:98px;height:98px;object-fit:contain;border-radius:50%}
+.sierras .sc-hero-book strong{font:400 28px/1.1 Newsreader,Georgia,serif}
+.sierras .sc-unit-chapter{display:none}
+.sierras .sc-unit-index{display:block;font-size:10px;letter-spacing:.12em;color:#99a7ad;margin-bottom:14px}
+.sierras .sc-unit-intro h3{font-size:clamp(45px,5vw,70px);line-height:1.05;margin:0 0 16px;letter-spacing:-.045em}
+.sierras .sc-unit-intro .sc-unit-beds{font:400 12px/1.8 Manrope,sans-serif!important;color:#7c919a!important;background:none;border:0;padding:0;margin:0 0 23px!important}
+.sierras .sc-unit-description{font-size:13px;line-height:1.85;color:#6c818b;margin:0 0 22px}
+.sierras .sc-unit-more{padding:0 0 18px}
+.sierras .sc-unit-content .sc-feature-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:27px;width:auto;min-height:50px;padding:0;margin:5px 0 13px;border:0;border-radius:0;background:transparent;box-shadow:none;color:#2c4953;text-align:left}
+.sierras .sc-unit-content .sc-feature-cta:hover{background:transparent;color:#3f7783}
+.sierras .sc-unit-content .sc-feature-cta>span{font:600 14px/1.5 Manrope,sans-serif!important;letter-spacing:0}
+.sierras .sc-unit-content .sc-feature-cta b{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:#edf3f5;color:#416773;font:400 23px/1 Manrope,sans-serif}
+.sierras .sc-complete-description{margin:0;color:#8b9aa0;font-size:11px}
+.sierras .sc-complete-description summary{display:inline-flex;align-items:center;gap:10px;min-height:36px;list-style:none;cursor:pointer}
+.sierras .sc-complete-description summary::after{content:'+';font-size:17px;font-weight:400}
+.sierras .sc-complete-description[open] summary::after{content:'−'}
+.sierras .sc-contact-choices{background:transparent;padding:15px 0 15px 45px}
+.sierras .sc-destination-map{min-height:500px;background:#eff4f5}
+.sierras .sc-destination-map iframe{display:block;width:100%;height:100%;min-height:500px;border:0}
+.sierras .sc-destination-content h2{font-size:clamp(46px,4.8vw,70px);line-height:1.06}
+.sierras .sc-destination-content{background:#f5f8f9;color:#344f5c}
+.sierras .sc-destination-content .sc-address{border:0}
+.sierras .sc-tours{background:#fff;padding-top:10px;padding-bottom:45px}
+.sierras .sc-tours .sc-collection-label{padding-top:0}
+.sierras #unit-mobile-action{border-radius:24px;min-height:48px;padding:12px 18px}
+.sierras #unit-mobile-step{letter-spacing:0}
+@media(max-width:800px){.sierras .sc-header .sc-brand img{width:70px;height:70px}.sierras .sc-header.is-scrolled .sc-brand img{width:64px;height:64px}}
+@media(max-width:760px){
+ .sierras .sc-stays-heading h2{font-size:44px;line-height:1.06}
+ .sierras .sc-stays-heading{margin-bottom:25px}
+ .sierras .sc-stays-desc{margin-top:18px;font-size:13px;line-height:1.8}
+ .sierras .sc-unit-feature,.sierras .sc-unit-card:nth-child(even) .sc-unit-feature{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:'intro' 'photo' 'content';gap:17px}
+ .sierras .sc-unit-body{display:contents}
+ .sierras .sc-unit-intro{grid-area:intro;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'name index' 'beds beds';column-gap:15px;align-items:baseline}
+ .sierras .sc-unit-index{grid-area:index;margin:0;font-size:10px;letter-spacing:.08em}
+ .sierras .sc-unit-intro h3{grid-area:name;font-size:39px!important;line-height:1.05!important;margin:0 0 9px}
+ .sierras .sc-unit-intro .sc-unit-beds{grid-area:beds;font-size:12px!important;margin:0!important;color:#8799a1!important;line-height:1.7!important}
+ .sierras .sc-card-gallery{grid-area:photo}
+ .sierras .sc-unit-content{grid-area:content;min-width:0}
+ .sierras .sc-unit-description{font-size:14px;line-height:1.8;margin:0 0 20px;color:#667f89}
+ .sierras .sc-unit-content .sc-feature-cta{display:flex;width:100%;min-height:54px;margin:5px 0 0;padding:0;background:transparent;border:0;border-radius:0}
+ .sierras .sc-unit-content .sc-feature-cta>span{font-size:14px!important}
+ .sierras .sc-unit-content .sc-feature-cta b{width:40px;height:40px}
+ .sierras .sc-unit-more{padding-bottom:11px}
+ .sierras .sc-complete-description{font-size:12px;margin:0}
+ .sierras .sc-complete-description summary{min-height:44px}
+ .sierras .sc-destination{display:flex;flex-direction:column}
+ .sierras .sc-destination-content{order:0;padding:46px 6% 30px}
+ .sierras .sc-destination-map{order:1;min-height:360px;width:100%}
+ .sierras .sc-destination-map iframe{min-height:360px;height:360px}
+ .sierras .sc-destination-content h2{font-size:49px}
+ .sierras .sc-destination-content>p:not(.sc-eyebrow){font-size:14px;line-height:1.8}
+ .sierras .sc-contact-choices{padding:0}
+ .sierras .sc-tours{padding-top:5px;padding-bottom:40px}
+ .sierras .sc-footer-wordmark img{width:85px;height:85px}
+ .sierras .sc-hero-book strong{font-size:28px}
+ .sierras #unit-mobile-action{border-radius:24px;font-size:12px;padding:12px 17px}
+}
+@media(max-width:360px){.sierras .sc-unit-intro h3{font-size:34px!important}.sierras #unit-mobile-action{padding:11px 13px;font-size:11px}}

@@ -65,3 +65,5 @@
 .login-welcome-bottom>span:last-child{color:#94a9b0}
 @media(max-width:900px){.login-welcome{padding:35px}.is-login .login-card{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.is-login main{padding:0}.is-login .login-card{grid-template-columns:1fr;min-height:100dvh;width:100%;border-radius:0}.login-landscape{height:31dvh;min-height:225px}.login-welcome{padding:27px 30px 24px}.login-welcome-bottom{padding-top:7px}.is-login .login-card h1{font-size:59px}.login-form-content{padding:22px 0 30px}.is-login .status{margin:0;padding:16px;max-width:none;border-radius:0}}
+.login-brand img{width:92px;height:92px;padding:0;background:#fff;border-radius:50%}
+@media(max-width:620px){.login-brand{left:22px;top:18px}.login-brand img{width:70px;height:70px}}

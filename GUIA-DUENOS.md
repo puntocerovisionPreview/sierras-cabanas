@@ -27,7 +27,7 @@ Si otra pestaña modificó un período, recargar antes de volver a guardar. No s
 
 ## Qué ve el huésped
 
-Cada alojamiento tiene una presentación de ancho completo con galería, vistas complementarias y detalles. El botón **Elegir fechas y consultar** abre una ventana con fotografías, información del alojamiento y el calendario. La descripción y las prestaciones con iconos aparecen antes de elegir las fechas, sin un botón adicional para revelarlas. La ventana puede cerrarse y volver a abrirse conservando los datos elegidos; no se despliegan bloques debajo de la ficha.
+Cada alojamiento tiene una presentación de ancho completo con galería, vistas complementarias y detalles. El botón **Consultar fechas** abre una ventana con fotografías, información del alojamiento y el calendario. La descripción y las prestaciones con iconos aparecen antes de elegir las fechas, sin un botón adicional para revelarlas. La ventana puede cerrarse y volver a abrirse conservando los datos elegidos; no se despliegan bloques debajo de la ficha.
 
 Las noches disponibles aparecen en verde claro, las ocupadas con trama terracota y la selección en verde oscuro. El huésped toca primero el día de ingreso y después el de salida en un único calendario. Los botones Ingreso y Salida muestran el resumen y permiten elegir qué extremo cambiar; no abren calendarios adicionales. Puede cambiar de mes sin perder la selección. La salida no ocupa otra noche: un día ocupado puede ser el checkout de una estadía que termina antes de esa noche.
 
