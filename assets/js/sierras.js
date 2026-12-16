@@ -72,25 +72,30 @@
   let photoIndex = 0;
   let activeGallery = gallery;
   let photoTrigger = null;
+  let photoChange = null, photoClose = null;
   function renderPhoto() {
     const photo = activeGallery[photoIndex];
     $('#lightbox-image').src = photo.dataset.gallery;
     $('#lightbox-image').alt = photo.dataset.caption;
     $('#lightbox-caption').textContent = photo.dataset.caption;
     $('#lightbox-count').textContent = `${photoIndex + 1} / ${activeGallery.length}`;
+    if(photoChange)photoChange(photoIndex);
   }
   function changePhoto(delta) { photoIndex = (photoIndex + delta + activeGallery.length) % activeGallery.length; renderPhoto(); }
   gallery.forEach((button, index) => button.addEventListener('click', () => {
+    photoChange=photoClose=null;$('#lightbox-title').textContent='SIERRAS CABAÑAS / GALERÍA';$('#close-photo').textContent='Cerrar ×';dialog.setAttribute('aria-label','Galería del complejo');
     photoTrigger = button;
     activeGallery = gallery.filter(item => (item.dataset.album || '') === (button.dataset.album || ''));
     photoIndex = activeGallery.indexOf(button);
     renderPhoto();
     if (typeof dialog.showModal === 'function') { dialog.showModal(); document.body.classList.add('sc-modal-open'); } else { window.location.assign(button.dataset.gallery); }
   }));
+  window.sierrasOpenPhotos=function({photos,index=0,title,trigger,onChange,onClose}){activeGallery=photos.map(p=>({dataset:{gallery:p.src,caption:p.caption}}));photoIndex=Math.max(0,Math.min(index,activeGallery.length-1));photoTrigger=trigger;photoChange=onChange;photoClose=onClose;$('#lightbox-title').textContent=title||'FOTOS DEL ALOJAMIENTO';$('#close-photo').textContent='Volver al alojamiento ×';dialog.setAttribute('aria-label','Fotos de '+title);renderPhoto();dialog.showModal();document.body.classList.add('sc-modal-open');};
+  let photoTouch=null;$('#lightbox-image').addEventListener('touchstart',e=>{photoTouch=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});$('#lightbox-image').addEventListener('touchend',e=>{if(!photoTouch||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-photoTouch.x,dy=e.changedTouches[0].clientY-photoTouch.y;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4)changePhoto(dx<0?1:-1);photoTouch=null},{passive:true});
   $('#close-photo').addEventListener('click', () => dialog.close());
   $('#previous-photo').addEventListener('click', () => changePhoto(-1));
   $('#next-photo').addEventListener('click', () => changePhoto(1));
   dialog.addEventListener('keydown', (event) => { if (event.key === 'ArrowRight') { event.preventDefault(); changePhoto(1); } if (event.key === 'ArrowLeft') { event.preventDefault(); changePhoto(-1); } });
   dialog.addEventListener('click', (event) => { if (event.target === dialog) { const box = dialog.getBoundingClientRect(); if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close(); } });
-  dialog.addEventListener('close', () => { document.body.classList.remove('sc-modal-open'); if (photoTrigger) photoTrigger.focus(); });
+  dialog.addEventListener('close', () => { if(!document.querySelector('dialog[open]'))document.body.classList.remove('sc-modal-open');if(photoTrigger?.isConnected)photoTrigger.focus({preventScroll:true});if(photoClose)photoClose(photoIndex);photoChange=photoClose=null; });
 })();

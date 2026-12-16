@@ -299,3 +299,68 @@
  .sierras .sc-footer-opening .sc-contact-choices{padding-top:19px}
  .sierras .sc-footer-opening .sc-footer-contact .sc-phone{font-size:11px;margin-top:13px}
 }
+/* Flechas consistentes, sin depender de las fuentes de emojis del teléfono. */
+.sierras .sc-arrow-icon{display:inline-block;width:1em;height:1em;flex:0 0 auto;vertical-align:middle;pointer-events:none}
+.sierras .sc-unit-dialog #unit-photo-strip figure{flex:0 0 100%;width:100%;max-width:100%;background:#edf2f4}
+.sierras #unit-photo-strip [data-full-photo]{display:block;position:relative;width:100%;height:100%;border:0;padding:0;margin:0;background:transparent;border-radius:0;cursor:zoom-in;color:#355765}
+.sierras #unit-photo-strip [data-full-photo]>img{display:block;width:100%;height:100%;object-fit:contain;max-width:100%}
+.sierras .sc-open-photo-hint{position:absolute;bottom:16px;right:16px;display:flex;align-items:center;gap:12px;padding:11px 15px;border-radius:24px;background:#ffffffed;box-shadow:0 3px 18px #17374412;font:500 11px/1.4 Manrope,sans-serif;color:#3a5b69;pointer-events:none}
+.sierras .sc-open-photo-hint b{font-size:17px;font-weight:400;line-height:1}
+/* Visor sobre la ficha: la imagen completa ocupa el espacio disponible. */
+.sierras #photo-dialog.sc-lightbox{position:fixed;inset:0;margin:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;padding:16px 28px;border:0;border-radius:0;background:#101e27;color:#e5eef3;box-shadow:none;overflow:hidden}
+.sierras #photo-dialog[open]{display:grid;grid-template-rows:48px minmax(0,1fr) auto;gap:12px}
+.sierras #photo-dialog::backdrop{background:#0b1720f2;backdrop-filter:blur(12px)}
+.sierras #photo-dialog .sc-lightbox-top{padding:0 8px;margin:0;font-size:10px;letter-spacing:.12em;gap:18px}
+.sierras #photo-dialog #close-photo{display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 17px;background:#ffffff12;color:#f0f5f8;border-radius:24px;font:400 12px/1.5 Manrope,sans-serif;letter-spacing:0;flex:none}
+.sierras #photo-dialog .sc-lightbox-stage{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:14px;min-height:0;min-width:0;height:100%}
+.sierras #photo-dialog #lightbox-image{display:block;width:100%;height:100%;max-height:100%;min-height:0;min-width:0;object-fit:contain;margin:0;touch-action:pan-y pinch-zoom;user-select:none}
+.sierras #photo-dialog .sc-lightbox-stage button{display:grid;place-items:center;align-self:center;width:44px;height:44px;padding:11px;border:0;border-radius:50%;background:#ffffff12;color:#eef4f7;font-size:24px}
+.sierras #photo-dialog .sc-lightbox-stage button:hover{background:#ffffff24}
+.sierras #photo-dialog .sc-lightbox-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:0;padding:4px 8px 5px;font-size:11px;line-height:1.6;color:#adc2ce}
+.sierras #lightbox-caption{margin:0}
+.sierras #lightbox-count{flex:none;letter-spacing:.08em}
+/* Galería amplia, con ritmos y proporciones distintos en cada pareja de fotos. */
+.sierras .sc-gallery-section.sc-section{padding:85px 3.5% 65px;background:#fff}
+.sierras .sc-gallery-section .sc-gallery-heading{margin:0 4.8% 50px;gap:35px}
+.sierras .sc-gallery-section .sc-gallery-heading>p{color:#7b909a;font-size:13px;line-height:1.9}
+.sierras .sc-gallery-section .sc-gallery-heading h2{color:#35515f}
+.sierras .sc-gallery-section .sc-gallery-heading h2 em{color:#819ca7}
+.sierras .sc-gallery-section .sc-eyebrow{color:#7d96a2}
+.sierras .sc-gallery-section .sc-gallery{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:auto;gap:32px 20px;align-items:start}
+.sierras .sc-gallery-section .sc-gallery-item{border:0;background:#edf3f5;border-radius:24px;overflow:hidden;min-width:0;cursor:zoom-in;box-shadow:none}
+.sierras .sc-gallery-section .sc-gallery-item:first-child{grid-column:1/9;grid-row:1;height:clamp(350px,39vw,590px)}
+.sierras .sc-gallery-section .sc-gallery-item:nth-child(2){grid-column:10/13;grid-row:1;height:clamp(300px,34vw,510px);align-self:end;border-radius:80px 24px 24px 24px}
+.sierras .sc-gallery-section .sc-gallery-item:nth-child(3){grid-column:1/5;grid-row:2;height:clamp(260px,28vw,400px);border-radius:24px 24px 65px 24px}
+.sierras .sc-gallery-section .sc-gallery-item:nth-child(4){grid-column:6/13;grid-row:2;height:clamp(300px,33vw,470px);margin-top:35px}
+.sierras .sc-gallery-section .sc-gallery-item:nth-child(5){grid-column:2/6;grid-row:3;height:clamp(290px,30vw,430px)}
+.sierras .sc-gallery-section .sc-gallery-item:nth-child(6){grid-column:7/13;grid-row:3;height:clamp(250px,26vw,380px);align-self:end;border-radius:24px 65px 24px 24px}
+.sierras .sc-gallery-section .sc-gallery-item img{width:100%;height:100%;object-fit:cover}
+.sierras .sc-gallery-section .sc-gallery-item>span{font-size:12px;left:24px;right:24px;bottom:22px;letter-spacing:0}
+.sierras .sc-gallery-section .sc-gallery-item b{display:grid;place-items:center;width:37px;height:37px;border-radius:50%;background:#ffffff25;backdrop-filter:blur(10px);font-size:20px;flex:none}
+@media(max-width:760px){
+ .sierras #unit-photo-strip [data-full-photo]>img{object-fit:cover}
+ .sierras .sc-open-photo-hint{right:10px;bottom:10px;padding:9px 12px;font-size:10px;gap:8px}
+ .sierras [data-mobile-step=dates] .sc-open-photo-hint{bottom:5px;right:8px;width:29px;height:29px;padding:5px;justify-content:center;font-size:0;gap:0}
+ .sierras [data-mobile-step=dates] .sc-open-photo-hint b{font-size:18px}
+ .sierras #photo-dialog.sc-lightbox{padding:10px 0 max(10px,env(safe-area-inset-bottom))}
+ .sierras #photo-dialog[open]{grid-template-rows:48px minmax(0,1fr) auto;gap:8px}
+ .sierras #photo-dialog .sc-lightbox-top{padding:0 13px;font-size:8px;letter-spacing:.06em;gap:10px}
+ .sierras #photo-dialog #close-photo{font-size:10px;padding:9px 12px;min-height:42px}
+ .sierras #photo-dialog .sc-lightbox-stage{display:block;position:relative;width:100%;height:100%}
+ .sierras #photo-dialog .sc-lightbox-stage button{position:absolute;top:calc(50% - 22px);z-index:2;background:#11273670;backdrop-filter:blur(8px);width:42px;height:42px;font-size:23px}
+ .sierras #photo-dialog #previous-photo{left:9px}
+ .sierras #photo-dialog #next-photo{right:9px}
+ .sierras #photo-dialog .sc-lightbox-bottom{padding:5px 15px;font-size:10px;gap:15px;min-height:30px}
+ .sierras .sc-gallery-section.sc-section{padding:52px 4% 35px}
+ .sierras .sc-gallery-section .sc-gallery-heading{display:block;margin:0 2% 30px}
+ .sierras .sc-gallery-section .sc-gallery-heading h2{font-size:43px!important;line-height:1.04;margin:19px 0}
+ .sierras .sc-gallery-section .sc-gallery-heading>p{font-size:12px;margin:0;line-height:1.8}
+ .sierras .sc-gallery-section .sc-gallery{display:flex;flex-direction:column;gap:22px}
+ .sierras .sc-gallery-section .sc-gallery-item:first-child,.sierras .sc-gallery-section .sc-gallery-item:nth-child(n){height:auto;aspect-ratio:4/3;width:100%;margin:0;align-self:auto;border-radius:19px}
+ .sierras .sc-gallery-section .sc-gallery-item:nth-child(2){width:82%;aspect-ratio:4/5;align-self:flex-end;border-top-left-radius:55px}
+ .sierras .sc-gallery-section .sc-gallery-item:nth-child(3){width:88%;aspect-ratio:5/4;border-bottom-right-radius:45px}
+ .sierras .sc-gallery-section .sc-gallery-item:nth-child(5){width:82%;aspect-ratio:5/4;align-self:flex-end}
+ .sierras .sc-gallery-section .sc-gallery-item:nth-child(6){aspect-ratio:16/10;border-top-right-radius:45px}
+ .sierras .sc-gallery-section .sc-gallery-item>span{font-size:11px;left:17px;right:17px;bottom:15px;gap:15px}
+ .sierras .sc-gallery-section .sc-gallery-item b{width:32px;height:32px;font-size:18px}
+}
