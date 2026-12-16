@@ -241,7 +241,6 @@
 .sierras .sc-contact-whatsapp b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font:400 22px/1 Manrope,sans-serif;background:#eaf1f4;color:#456b7b;margin-left:12px}
 .sierras .sc-footer-contact .sc-phone{font:400 14px/1.8 Manrope,sans-serif;margin:20px 0 5px;padding:0;border:0;color:#f0f5f7;letter-spacing:.03em}
 .sierras .sc-footer-contact .sc-contact-choices>p:last-child{font-size:10px;color:#cfdee4;line-height:1.8;margin:0}
-.sierras .sc-footer-landscape .sc-footer-top{padding:35px 0 24px;border:0;border-top:1px solid #ffffff36;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;gap:45px;margin-bottom:14px}
 .sierras .sc-footer-landscape .sc-footer-bottom{border-color:#ffffff26}
 @media(max-width:1000px) and (min-width:761px){.sierras .sc-footer-contact.sc-contact{grid-template-columns:1.1fr 1fr;gap:35px}.sierras .sc-footer-contact h2{font-size:56px}.sierras .sc-arrival .sc-destination{gap:5%}.sierras .sc-arrival{padding-left:6%;padding-right:6%}}
 @media(max-width:760px){
@@ -267,23 +266,36 @@
  .sierras .sc-contact-whatsapp b{margin-left:8px}
  .sierras .sc-footer-contact .sc-phone{font-size:12px;margin-top:15px}
  .sierras .sc-footer-contact .sc-contact-choices>p:last-child{font-size:9px}
- .sierras .sc-footer-landscape .sc-footer-top{gap:26px 20px;padding:27px 0 18px}
- .sierras .sc-footer-landscape .sc-footer-wordmark{grid-column:auto;grid-row:1;align-self:start}
- .sierras .sc-footer-landscape .sc-footer-address{grid-column:2;grid-row:1}
- .sierras .sc-footer-landscape .sc-footer-socials{grid-column:1/-1;grid-row:2;display:flex;flex-direction:row;flex-wrap:wrap;justify-content:space-between;gap:12px}
- .sierras .sc-footer-landscape .sc-footer-socials>span{width:100%;margin-bottom:0}
- .sierras .sc-footer-landscape .sc-footer-socials a{min-height:38px;font-size:11px;gap:10px}
 }
 @media(max-width:360px){.sierras .sc-footer-contact h2{font-size:45px}.sierras .sc-footer-contact .sc-contact-whatsapp{font-size:11px;padding-left:15px;gap:9px}.sierras .sc-contact-whatsapp b{margin-left:0}}
-/* Volumen óptico: bisel perimetral, reflejo superior y sombra inferior separada. */
+/* Superficie convexa sin contornos: el volumen se proyecta hacia fuera. */
 @media(min-width:801px){
- .sierras .sc-header,.sierras .sc-header.is-scrolled{isolation:isolate;border:1px solid #ffffffad;background:linear-gradient(175deg,#ffffffe8 0%,#ffffffa3 38%,#e4eff6a8 68%,#ffffffe0 100%);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:0 2px 2px #163d4f12,0 8px 15px -8px #0c293954,0 22px 40px -18px #153a4e5c,inset 0 3px 3px #ffffffed,inset 0 -4px 5px #51788f29,inset 2px 0 3px #ffffffb3,inset -2px 0 3px #ffffff8c}
- .sierras .sc-header::before{content:'';position:absolute;inset:1px;border-radius:inherit;padding:4px;pointer-events:none;background:linear-gradient(166deg,#fffffffa 1%,#ffffff14 34%,#bed8e56e 63%,#ffffffeb 96%);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;z-index:0}
- .sierras .sc-header::after{content:'';position:absolute;inset:5px 7px;border-radius:inherit;border-top:1px solid #ffffffcc;border-bottom:1px solid #ffffffa1;box-shadow:0 -1px 1px #678b9c13,inset 0 -1px 2px #6b91a31c;pointer-events:none;z-index:0}
+ .sierras .sc-header,.sierras .sc-header.is-scrolled{isolation:isolate;border:0;background:radial-gradient(ellipse at 40% 0%,#ffffffe8,transparent 76%),linear-gradient(180deg,#ffffffc4,#e8f0f5ac 65%,#d5e3eca3);backdrop-filter:blur(20px) saturate(135%);-webkit-backdrop-filter:blur(20px) saturate(135%);box-shadow:0 3px 0 #7c98a130,0 6px 5px -4px #193e4f38,0 14px 24px -10px #15364850,0 28px 48px -22px #12374a45}
+ .sierras .sc-header::before,.sierras .sc-header::after{content:none;border:0;box-shadow:none}
  .sierras .sc-header .sc-brand,.sierras .sc-header .sc-nav{position:relative;z-index:1}
- .sierras .sc-header .sc-nav>a{background:transparent;text-shadow:0 1px 0 #ffffffb3}
- .sierras .sc-header .sc-nav>a:hover{background:#ffffff38;box-shadow:inset 0 1px 3px #ffffff78,0 2px 4px #193d4b08}
+ .sierras .sc-header .sc-nav>a{background:transparent;text-shadow:none}
+ .sierras .sc-header .sc-nav>a:hover{background:#ffffff38;box-shadow:none}
 }
 .sierras #ubicacion{scroll-margin-top:125px}
 .sierras #consulta{scroll-margin-top:120px}
 @media(max-width:800px){.sierras #ubicacion,.sierras #consulta{scroll-margin-top:100px}}
+
+/* Se recupera el footer original y se suma el contacto sobre el mismo paisaje. */
+.sierras .sc-footer-opening{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:8%;margin-bottom:62px}
+.sierras .sc-footer-opening .sc-footer-invitation{margin:0}
+.sierras .sc-footer-opening .sc-footer-contact.sc-contact{display:block;margin:0;padding:12px 0 0}
+.sierras .sc-footer-opening .sc-footer-contact h2{font-size:36px!important;line-height:1.12;letter-spacing:-.025em;margin-bottom:17px}
+.sierras .sc-footer-opening .sc-footer-contact h2 br{display:none}
+.sierras .sc-footer-opening .sc-footer-contact .sc-eyebrow{font-size:8px;margin-bottom:17px}
+.sierras .sc-footer-opening .sc-contact-copy>p:not(.sc-eyebrow){font-size:12px;line-height:1.8}
+.sierras .sc-footer-opening .sc-contact-copy>p:not(.sc-eyebrow) br{display:none}
+.sierras .sc-footer-opening .sc-contact-choices{padding:22px 0 0}
+.sierras .sc-footer-opening .sc-contact-choices>p:last-child{display:none}
+@media(max-width:760px){
+ .sierras .sc-footer-opening{display:block;margin-bottom:32px}
+ .sierras .sc-footer-opening .sc-footer-contact.sc-contact{margin-top:30px;padding:25px 0 0;border-top:1px solid #ffffff2e}
+ .sierras .sc-footer-opening .sc-footer-contact h2{font-size:30px!important;line-height:1.12;max-width:340px}
+ .sierras .sc-footer-opening .sc-footer-contact .sc-eyebrow{font-size:7px;margin-bottom:13px}
+ .sierras .sc-footer-opening .sc-contact-choices{padding-top:19px}
+ .sierras .sc-footer-opening .sc-footer-contact .sc-phone{font-size:11px;margin-top:13px}
+}
