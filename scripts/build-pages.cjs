@@ -25,7 +25,7 @@ html=html.replace('<script src="assets/js/alojamientos.js','<script src="assets/
 html=html.replaceAll('href="/"','href="./"');
 html=html.replace('</head>','<meta name="robots" content="noindex,nofollow">\n<link rel="stylesheet" href="assets/css/demo-pages.css">\n</head>');
 html=html.replace('<body class="sierras">','<body class="sierras"><aside class="sc-demo-notice">VISTA DE DISEÑO · Las fechas de esta muestra no indican disponibilidad real.</aside>');
-html=html.replace('<section id="unit-gallery-info"','<p class="sc-demo-calendar-note">Fechas de muestra. Consultá la disponibilidad real con el complejo.</p><section id="unit-gallery-info"');
+html=html.replace('<div class="sc-modal-photos">','<div class="sc-modal-photos"><p class="sc-demo-calendar-note">Muestra visual · disponibilidad a confirmar.</p>');
 fs.writeFileSync(path.join(out,'index.html'),html);fs.writeFileSync(path.join(out,'.nojekyll'),'');
 const codePath=path.join(out,'assets/js/alojamientos.js');let code=fs.readFileSync(codePath,'utf8');
 code=code.replaceAll('src="/','src="').replaceAll("img.src='/'+","img.src=");

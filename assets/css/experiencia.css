@@ -109,3 +109,98 @@
 }
 @media(max-height:750px) and (max-width:760px){.sierras .sc-unit-dialog[data-mobile-step=dates] .sc-modal-workspace{grid-template-rows:60px minmax(0,1fr)}.sierras #unit-modal-planner .sc-cal-grid{grid-auto-rows:32px}.sierras #unit-modal-planner{padding-top:12px}}
 @media(min-width:801px){.sierras .sc-header,.sierras .sc-header.is-scrolled{color:#355460}.sierras .sc-header .sc-nav>a,.sierras .sc-header.is-scrolled .sc-nav>a{color:#355460}.sierras .sc-header .sc-nav>a:hover,.sierras .sc-header.is-scrolled .sc-nav>a:hover{color:#244c5d}}
+/* Vidrio suave: profundidad en el borde, contenido siempre legible. */
+@media(min-width:801px){
+ .sierras .sc-header,.sierras .sc-header.is-scrolled{background:linear-gradient(115deg,#ffffffe6,#ffffffb8 48%,#ffffffd6);border:1px solid #ffffffa6;backdrop-filter:blur(24px) saturate(135%);-webkit-backdrop-filter:blur(24px) saturate(135%);box-shadow:inset 0 1px 0 #fffffff2,inset 0 -1px 0 #ffffff50,0 5px 16px #193d4b0d,0 18px 45px #193d4b12}
+ .sierras .sc-header .sc-nav>a:hover{background:#ffffff5c}
+}
+@supports not (backdrop-filter:blur(1px)){.sierras .sc-header{background:#f7fafbef}}
+/* Cierre fotográfico del destino, con contacto y redes sobre una capa legible. */
+.sierras .sc-footer-landscape{position:relative;isolation:isolate;overflow:hidden;max-width:none;padding:72px 8% 24px;background:#203942;color:#fff}
+.sierras .sc-footer-landscape-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;z-index:-2}
+.sierras .sc-footer-landscape::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#142c3430 0%,#142c346b 38%,#142c34e8 100%),linear-gradient(90deg,#142c3450,transparent 70%)}
+.sierras .sc-footer-invitation{margin-bottom:70px}
+.sierras .sc-footer-invitation>p{font-size:9px;letter-spacing:.17em;color:#e7eff1;margin:0 0 25px}
+.sierras .sc-footer-invitation h2{font:400 clamp(60px,6vw,89px)/.98 Newsreader,Georgia,serif;letter-spacing:-.04em;color:#fff;margin:0;text-shadow:0 2px 25px #17323c15}
+.sierras .sc-footer-invitation h2 em{color:#e1edf0}
+.sierras .sc-footer-landscape .sc-footer-top{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:50px;padding:28px 34px;margin-bottom:26px;border:1px solid #ffffff26;border-radius:20px;background:#16344055;backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px)}
+.sierras .sc-footer-landscape .sc-footer-wordmark{display:inline-block;justify-self:start;line-height:0}
+.sierras .sc-footer-landscape .sc-footer-wordmark img{width:88px;height:88px;box-shadow:0 4px 24px #08283010}
+.sierras .sc-footer-address>span,.sierras .sc-footer-socials>span{display:block;font-size:8px;letter-spacing:.12em;color:#c2d4da;margin-bottom:12px}
+.sierras .sc-footer-address p{font-size:13px;line-height:1.9;color:#fff;margin:0 0 8px}
+.sierras .sc-footer-address a{font-size:11px;color:#e1edf1;display:inline-flex;align-items:center;gap:18px;min-height:30px}
+.sierras .sc-footer-landscape .sc-footer-socials{justify-self:end;min-width:180px;gap:0}
+.sierras .sc-footer-socials a{display:flex;align-items:center;justify-content:space-between;gap:35px;font-size:12px;color:#fff;min-height:34px}
+.sierras .sc-footer-socials b,.sierras .sc-footer-address b{font-weight:400}
+.sierras .sc-footer-landscape .sc-footer-bottom{border-color:#ffffff26;color:#d8e5e9;align-items:center;padding-top:22px;font-size:9px;line-height:1.7}
+.sierras .sc-footer-credit{color:#b7cbd2;font-size:8px}
+.sierras .sc-modal-photos>.sc-demo-calendar-note{position:absolute;bottom:7px;left:12px;z-index:2;max-width:calc(100% - 24px);margin:0;padding:5px 8px;border-radius:5px;font:9px/1.4 Manrope,sans-serif;background:#ffffffed;color:#496572;pointer-events:none}
+@media(max-width:760px){
+ .sierras .sc-unit-dialog[open]{grid-template-rows:58px 40px minmax(0,1fr) auto}
+ .sierras .sc-gallery-top{height:58px;padding:7px 14px}
+ .sierras .sc-unit-dialog #unit-dialog-title{font-size:28px!important}
+ .sierras .sc-unit-dialog #unit-beds{font-size:9px;line-height:1.5;margin-top:4px}
+ .sierras .sc-consult-steps{padding:0 10px}
+ .sierras .sc-consult-steps button{min-height:36px;padding:6px 7px}
+ .sierras .sc-unit-dialog[data-mobile-step=dates] .sc-modal-workspace{grid-template-rows:clamp(88px,14dvh,120px) minmax(0,1fr)}
+ .sierras [data-mobile-step=dates] #unit-modal-planner{padding:9px 14px 8px;overflow:auto}
+ .sierras [data-mobile-step=dates] #unit-modal-planner .sc-cal-heading{margin:0 0 4px}
+ .sierras [data-mobile-step=dates] #unit-modal-planner .sc-cal-heading button{width:36px;height:36px;min-height:36px}
+ .sierras [data-mobile-step=dates] #unit-modal-planner .sc-cal-week{margin:0 0 4px;line-height:18px;font-size:10px}
+ .sierras [data-mobile-step=dates] #unit-modal-planner .sc-cal-grid{grid-auto-rows:36px;gap:3px}
+ .sierras [data-mobile-step=dates] #unit-modal-planner .sc-cal-help,.sierras [data-mobile-step=dates] #unit-modal-planner .sc-planner-clear{display:none}
+ .sierras [data-mobile-step=dates] #unit-modal-planner .sc-cal-legend{font-size:9px;margin:8px 0 0;gap:9px;line-height:16px}
+ .sierras [data-mobile-step=dates] #unit-modal-planner .sc-stay-status{margin:5px 0 0;padding:5px 7px!important;font-size:10px;line-height:1.45;border-radius:5px}
+ .sierras [data-mobile-step=dates] #unit-modal-planner .sc-stay-status:empty{display:none}
+ .sierras .sc-mobile-booking-bar{padding:9px 12px max(9px,env(safe-area-inset-bottom));min-height:64px}
+ .sierras #unit-mobile-action{min-height:46px}
+ .sierras .sc-modal-photos>.sc-demo-calendar-note{bottom:5px;left:10px;font-size:8px;padding:4px 7px;max-width:calc(100% - 20px)}
+ .sierras .sc-footer-landscape{padding:54px 6% 24px}
+ .sierras .sc-footer-invitation{margin-bottom:48px}
+ .sierras .sc-footer-invitation>p{font-size:8px;letter-spacing:.13em;margin-bottom:21px}
+ .sierras .sc-footer-invitation h2{font-size:61px}
+ .sierras .sc-footer-landscape-image{object-position:60% center}
+ .sierras .sc-footer-landscape .sc-footer-top{grid-template-columns:1fr 1fr;gap:25px 20px;padding:25px 22px;border-radius:17px;margin-bottom:21px}
+ .sierras .sc-footer-landscape .sc-footer-wordmark{grid-column:1/-1}
+ .sierras .sc-footer-landscape .sc-footer-wordmark img{width:74px;height:74px}
+ .sierras .sc-footer-address p{font-size:11px}
+ .sierras .sc-footer-address>span,.sierras .sc-footer-socials>span{font-size:7px;line-height:1.7;letter-spacing:.07em}
+ .sierras .sc-footer-landscape .sc-footer-socials{min-width:0;width:100%;align-self:start}
+ .sierras .sc-footer-socials a{min-height:38px;font-size:11px;gap:12px}
+ .sierras .sc-footer-address a{font-size:10px;min-height:38px}
+ .sierras .sc-footer-landscape .sc-footer-bottom{font-size:8px;gap:12px;display:grid;grid-template-columns:1fr auto}
+ .sierras .sc-footer-credit{grid-row:2;grid-column:1/-1;font-size:7px}
+}
+@media(max-width:760px) and (max-height:700px){
+ .sierras .sc-unit-dialog[data-mobile-step=dates] .sc-modal-workspace{grid-template-rows:78px minmax(0,1fr)}
+ .sierras [data-mobile-step=dates] #unit-modal-planner{padding:6px 12px}
+ .sierras [data-mobile-step=dates] #unit-modal-planner .sc-cal-grid{grid-auto-rows:33px;gap:2px}
+ .sierras [data-mobile-step=dates] #unit-modal-planner .sc-cal-heading{margin-bottom:2px}
+ .sierras [data-mobile-step=dates] #unit-modal-planner .sc-cal-heading h4{font-size:14px!important}
+ .sierras [data-mobile-step=dates] #unit-modal-planner .sc-cal-legend{margin-top:5px}
+ .sierras .sc-gallery-position{top:7px;left:10px;padding:4px 7px}
+}
+@media(max-width:760px) and (max-height:600px){
+ .sierras .sc-unit-dialog[open]{height:94dvh;max-height:94dvh;grid-template-rows:52px 36px minmax(0,1fr) auto}
+ .sierras .sc-gallery-top{height:52px;padding-top:5px;padding-bottom:5px}
+ .sierras .sc-unit-dialog #unit-dialog-title{font-size:25px!important}
+ .sierras .sc-unit-dialog #unit-beds{font-size:8px;margin-top:2px}
+ .sierras .sc-consult-steps button{min-height:32px;font-size:9px}
+ .sierras .sc-consult-steps button span{width:16px;height:16px;font-size:8px}
+ .sierras .sc-unit-dialog[data-mobile-step=dates] .sc-modal-workspace{grid-template-rows:64px minmax(0,1fr)}
+ .sierras [data-mobile-step=dates] #unit-modal-planner .sc-cal-grid{grid-auto-rows:32px;gap:2px}
+ .sierras [data-mobile-step=dates] #unit-modal-planner .sc-cal-legend{font-size:8px;gap:7px;line-height:13px}
+ .sierras [data-mobile-step=dates] #unit-modal-planner .sc-cal-heading button{width:32px;height:32px;min-height:32px}
+ .sierras [data-mobile-step=dates] #unit-modal-planner .sc-stay-status{font-size:9px;line-height:1.35;padding:4px 6px!important;margin-top:4px}
+ .sierras .sc-mobile-booking-bar{min-height:60px;padding-top:7px;padding-bottom:7px}
+ .sierras #unit-mobile-action{min-height:44px}
+}
+@media(max-width:760px){.sierras .sc-unit-dialog.has-keyboard[open]{height:calc(var(--sc-mobile-vh,100dvh) - 20px);max-height:calc(var(--sc-mobile-vh,100dvh) - 20px)}}
+/* Dejar libre el crédito del paisaje bajo el aviso de la muestra pública. */
+.sierras:has(>.sc-demo-notice) .sc-footer-landscape{padding-bottom:52px}
+@media(max-width:760px){
+ .sierras [data-mobile-step=dates] .sc-gallery-position{left:auto;right:58px;top:7px;padding:3px 7px;font-size:9px;line-height:1.4}
+ .sierras [data-mobile-step=dates] .sc-gallery-arrows{top:calc(50% - 17px)}
+ .sierras [data-mobile-step=dates] .sc-gallery-arrows button{width:34px;height:34px;font-size:19px}
+ .sierras:has(>.sc-demo-notice) .sc-footer-landscape{padding-bottom:64px}
+}
