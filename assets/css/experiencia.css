@@ -1,0 +1,111 @@
+/* Navegación, recorridos y consulta con pasos claros. */
+.sc-unit-jump,.sc-consult-steps,.sc-consult-title{display:none}
+@media(min-width:801px){
+ .sierras .sc-header,.sierras .sc-header.is-scrolled{top:18px;left:50%;right:auto;transform:translateX(-50%);width:min(1100px,calc(100% - 64px));height:78px;min-height:0;padding:7px 28px 7px 12px;border:0;border-radius:48px;background:#ffffffee;backdrop-filter:blur(20px);box-shadow:0 10px 45px #172e3b18}
+ .sierras .sc-header .sc-brand img,.sierras .sc-header.is-scrolled .sc-brand img{width:64px;height:64px}
+ .sierras .sc-header .sc-nav a{padding:13px 18px;border-radius:25px}
+ .sierras .sc-header .sc-nav a:hover{background:#eff4f6}
+}
+.sierras .sc-cinema{background:#f3f7f8;display:grid;grid-template-columns:.8fr 1.3fr;gap:7%;align-items:center;padding-top:90px;padding-bottom:90px}
+.sierras .sc-cinema-heading h2{font:400 clamp(48px,5vw,76px)/1.02 Newsreader,Georgia,serif;letter-spacing:-.045em;color:#2c4953;margin:20px 0}
+.sierras .sc-cinema-heading h2 em{color:#74909a}
+.sierras .sc-cinema-heading>p:last-child{font-size:14px;line-height:1.9;max-width:330px;color:#6f8790}
+.sierras .sc-cinema-stage{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;min-width:0}
+.sierras .sc-cinema-screen{min-width:0}
+.sierras .sc-video-panel[hidden]{display:none!important}
+.sierras .sc-cinema .sc-video-shell{aspect-ratio:9/16;max-height:530px;border-radius:18px;overflow:hidden;background:#1e3540}
+.sierras .sc-cinema video{width:100%;height:100%;object-fit:contain}
+.sierras .sc-video-panel>p{font-size:11px;line-height:1.6;color:#778c95;margin:13px 0 0}
+.sierras .sc-cinema-playlist{display:flex;flex-direction:column;gap:9px}
+.sierras .sc-cinema-playlist>.sc-eyebrow{font-size:8px;margin-bottom:10px}
+.sierras .sc-cinema-playlist button{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:9px;border:0;border-radius:12px;background:transparent;color:#45616d;transition:background .2s}
+.sierras .sc-cinema-playlist button[aria-pressed=true]{background:#fff;box-shadow:0 5px 25px #2545500a}
+.sierras .sc-cinema-playlist img{width:42px;height:56px;object-fit:cover;border-radius:7px}
+.sierras .sc-cinema-playlist button>span{flex:1}
+.sierras .sc-cinema-playlist small{display:block;font-size:7px;letter-spacing:.09em;color:#94a4aa;margin-bottom:4px}
+.sierras .sc-cinema-playlist strong{font-size:12px;font-weight:500;line-height:1.5}
+.sierras .sc-cinema-playlist b{font-size:18px;font-weight:400}
+.sierras .sc-escape{position:relative;isolation:isolate;min-height:570px;display:flex;align-items:center;padding:80px 10%;color:white;overflow:hidden}
+.sierras .sc-escape>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.sierras .sc-escape::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#183743ce,#18374315)}
+.sierras .sc-escape h2{font:400 clamp(55px,6vw,94px)/1 Newsreader,Georgia,serif;letter-spacing:-.04em;color:#fff;margin:25px 0}
+.sierras .sc-escape h2 em{color:#d2e4e9}
+.sierras .sc-escape .sc-eyebrow{color:#e5eff2}
+.sierras .sc-escape p:not(.sc-eyebrow){font-size:14px;line-height:1.9;color:#e0eaee}
+.sierras .sc-escape a{display:inline-flex;gap:40px;align-items:center;margin-top:20px;padding:17px 23px;border-radius:30px;background:#fff;color:#2c4953;font-size:12px;font-weight:600;text-decoration:none}
+.sierras .sc-escape a span{font-size:20px;font-weight:400}
+.sierras .sc-escape-caption{position:absolute;right:30px;bottom:25px;font-size:8px;letter-spacing:.14em;color:#e4eef0}
+@media(max-width:1000px){.sierras .sc-cinema{gap:35px;grid-template-columns:.75fr 1.3fr}.sierras .sc-cinema-stage{gap:12px}}
+@media(max-width:760px){
+ .sierras .sc-unit-navigation{display:block;position:static;overflow:visible;padding:0;margin:0 0 30px;background:transparent;backdrop-filter:none}
+ .sierras .sc-unit-navigation>a,.sierras .sc-unit-navigation>span{display:none}
+ .sierras .sc-unit-jump{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:10px;color:#81959e}
+ .sierras .sc-unit-jump select{max-width:58%;border:0;border-radius:24px;background:#f0f5f7;color:#355460;font:500 12px Manrope,sans-serif;padding:14px 30px 14px 16px;min-height:46px}
+ .sierras .sc-unit-card{scroll-margin-top:95px}
+ .sierras .sc-unit-content .sc-feature-cta{border-radius:28px;background:#2c4953;color:#fff;padding:5px 9px 5px 21px;margin:12px 0 5px;min-height:54px}
+ .sierras .sc-unit-content .sc-feature-cta b{background:#ffffff15;color:#fff}
+ .sierras .sc-unit-content .sc-feature-cta:hover{background:#355d6b;color:#fff}
+ .sierras .sc-unit-dialog[open]{grid-template-rows:66px 46px minmax(0,1fr) auto;border-radius:18px;width:94vw;max-width:94vw;height:92dvh;max-height:92dvh}
+ .sierras .sc-consult-steps{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:0 12px;background:#fff}
+ .sierras .sc-consult-steps button{display:flex;align-items:center;gap:5px;min-height:38px;padding:7px 8px;border:0;border-radius:20px;background:transparent;color:#879aa3;font:500 10px Manrope,sans-serif}
+ .sierras .sc-consult-steps button span{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#eef3f5;font-size:9px}
+ .sierras .sc-consult-steps button[aria-pressed=true]{background:#eef4f6;color:#294b59}
+ .sierras .sc-consult-steps button[aria-pressed=true] span{background:#355d6b;color:#fff}
+ .sierras .sc-consult-steps button:disabled{opacity:.5}
+ .sierras .sc-unit-dialog .sc-modal-workspace{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(180px,40%) minmax(0,1fr);gap:0;background:#fff}
+ .sierras .sc-modal-photos{display:block;position:relative;padding:0;min-height:0;background:#edf3f5}
+ .sierras #unit-photo-strip{height:100%;padding:0;scroll-padding:0;gap:0;scrollbar-width:none}
+ .sierras #unit-photo-strip figure{flex:0 0 100%;width:100%;max-width:100%;height:100%;margin:0}
+ .sierras #unit-photo-strip img{max-width:100%;width:100%;height:100%;object-fit:cover}
+ .sierras #unit-photo-strip figcaption{display:none}
+ .sierras .sc-gallery-dock{inset:0;padding:0;pointer-events:none}
+ .sierras .sc-gallery-arrows{left:10px;right:10px}
+ .sierras .sc-gallery-position{left:12px;top:12px}
+ .sierras #unit-modal-planner{border:0;padding:20px 18px;overflow-y:auto;scrollbar-width:none}
+ .sierras #unit-gallery-info{margin:0}
+ .sierras #unit-viewer-mood{font-size:27px;margin-bottom:12px}
+ .sierras #unit-gallery-info #unit-description{font-size:13px;line-height:1.75;margin-bottom:18px}
+ .sierras #unit-amenities .sc-amenity>span{font-size:11px!important}
+ .sierras #unit-modal-planner .sc-demo-calendar-note{font-size:10px;line-height:1.5;margin:0 0 10px;padding:8px 10px;background:#f3f7f8;color:#71858e}
+ .sierras [data-mobile-step=overview] .sc-inline-stay,.sierras [data-mobile-step=overview] .sc-demo-calendar-note{display:none!important}
+ .sierras [data-mobile-step=dates] #unit-gallery-info,.sierras [data-mobile-step=guests] #unit-gallery-info{display:none}
+ .sierras .sc-unit-dialog[data-mobile-step=dates] .sc-modal-workspace{grid-template-rows:90px minmax(0,1fr)}
+ .sierras [data-mobile-step=dates] .sc-inline-fields,.sierras [data-mobile-step=dates] .sc-inline-note,.sierras [data-mobile-step=dates] .sc-consult-title{display:none}
+ .sierras #unit-modal-planner .sc-planner-layout{gap:0}
+ .sierras #unit-modal-planner .sc-calendar{padding:0;border:0;border-radius:0;background:#fff}
+ .sierras #unit-modal-planner .sc-cal-heading{margin:0 0 5px}
+ .sierras #unit-modal-planner .sc-cal-grid{grid-auto-rows:38px;gap:3px}
+ .sierras #unit-modal-planner .sc-cal-help{margin-top:8px;font-size:11px}
+ .sierras #unit-modal-planner .sc-cal-legend{margin-top:10px;font-size:9px}
+ .sierras #unit-modal-planner .sc-stay-status{margin:8px 0 0;padding:6px 8px!important;font-size:11px;line-height:1.6}
+ .sierras #unit-modal-planner .sc-planner-clear{margin:0;padding:0;min-height:27px;font-size:10px}
+ .sierras .sc-unit-dialog[data-mobile-step=guests] .sc-modal-workspace{display:block;overflow:hidden}
+ .sierras [data-mobile-step=guests] .sc-modal-photos,.sierras [data-mobile-step=guests] .sc-planner-calendar,.sierras [data-mobile-step=guests] .sc-demo-calendar-note{display:none}
+ .sierras [data-mobile-step=guests] #unit-modal-planner{height:100%;box-sizing:border-box}
+ .sierras [data-mobile-step=guests] .sc-consult-title{display:block;font:400 33px/1.2 Newsreader,Georgia,serif;color:#355460;margin:6px 0 22px}
+ .sierras .sc-mobile-booking-bar{padding:12px;gap:8px;box-shadow:0 -4px 24px #203f4c08}
+ .sierras #unit-mobile-step{font-size:8px}
+ .sierras #unit-mobile-summary{font-size:11px}
+ .sierras #unit-mobile-action{font-size:11px;padding:12px 15px;gap:8px;max-width:60%}
+ .sierras .sc-unit-dialog.has-keyboard .sc-modal-workspace{display:block}
+ .sierras .sc-cinema{display:block;padding:55px 6%}
+ .sierras .sc-cinema-heading h2{font-size:49px;margin:15px 0}
+ .sierras .sc-cinema-heading>p:last-child{font-size:13px;max-width:100%;margin-bottom:28px}
+ .sierras .sc-cinema-stage{grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:14px}
+ .sierras .sc-cinema .sc-video-shell{border-radius:12px}
+ .sierras .sc-cinema-playlist{gap:5px}
+ .sierras .sc-cinema-playlist>.sc-eyebrow{display:none}
+ .sierras .sc-cinema-playlist button{padding:7px;gap:7px;border-radius:10px}
+ .sierras .sc-cinema-playlist img{width:29px;height:39px;border-radius:5px}
+ .sierras .sc-cinema-playlist small{font-size:6px;letter-spacing:0}
+ .sierras .sc-cinema-playlist strong{font-size:10px}
+ .sierras .sc-cinema-playlist b{display:none}
+ .sierras .sc-video-panel>p{font-size:9px}
+ .sierras .sc-escape{min-height:500px;padding:60px 7%}
+ .sierras .sc-escape::before{background:linear-gradient(90deg,#183743b5,#18374335)}
+ .sierras .sc-escape h2{font-size:57px}
+ .sierras .sc-escape p:not(.sc-eyebrow){font-size:13px}
+ .sierras .sc-escape a{gap:24px;font-size:11px;padding:14px 20px}
+}
+@media(max-height:750px) and (max-width:760px){.sierras .sc-unit-dialog[data-mobile-step=dates] .sc-modal-workspace{grid-template-rows:60px minmax(0,1fr)}.sierras #unit-modal-planner .sc-cal-grid{grid-auto-rows:32px}.sierras #unit-modal-planner{padding-top:12px}}
+@media(min-width:801px){.sierras .sc-header,.sierras .sc-header.is-scrolled{color:#355460}.sierras .sc-header .sc-nav>a,.sierras .sc-header.is-scrolled .sc-nav>a{color:#355460}.sierras .sc-header .sc-nav>a:hover,.sierras .sc-header.is-scrolled .sc-nav>a:hover{color:#244c5d}}

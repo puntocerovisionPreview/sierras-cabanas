@@ -44,7 +44,7 @@ const chrome = process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Ap
       assert.equal(await firstCard.locator('.sc-inline-stay').isVisible(),false);
       await firstCard.locator('[data-open-stay]').click();
       assert.equal(await firstCard.locator('[data-open-stay]').getAttribute('aria-expanded'),'true');
-      await page.locator('#unit-modal-planner [name=children]').fill('2');
+      if(width<=760){assert.equal(await page.locator('#unit-dialog').getAttribute('data-mobile-step'),'overview');await page.locator('#unit-mobile-action').click();assert.equal(await page.locator('#unit-modal-planner .sc-calendar').isVisible(),true);await page.locator('#unit-modal-planner [name=children]').evaluate(e=>{e.value='2';e.dispatchEvent(new Event('input',{bubbles:true}));});}else await page.locator('#unit-modal-planner [name=children]').fill('2');
       assert.equal(await page.locator('#unit-modal-planner [name=ages]').evaluate(e=>e.required),true);await page.locator('#close-unit').click();assert.equal(await firstCard.locator('.sc-inline-stay').isVisible(),false);
       assert.equal(await page.locator('.sc-calendar').count(),7);
       assert.equal(await page.locator('#stay-form').count(),0);
@@ -60,6 +60,7 @@ const chrome = process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Ap
       await page.screenshot({ path: `.preview/full-home-${width}.png`, fullPage: true });
       if (width === 1440) {
         for (const name of ['sauce', 'molle', 'algarrobo', 'complejo', 'espacios']) {
+          await page.locator(`[data-select-video="video-${name}"]`).click();
           await page.locator(`[data-play-video="video-${name}"]`).click();
           await page.waitForFunction((id) => { const v = document.getElementById(id); return v.readyState >= 2 && v.videoWidth > 0; }, `video-${name}`);
           const meta = await page.locator(`#video-${name}`).evaluate((v) => ({ width:v.videoWidth, height:v.videoHeight, duration:v.duration, muted:v.muted }));

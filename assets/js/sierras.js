@@ -62,6 +62,11 @@
     video.closest('.sc-video-shell').querySelector('.sc-video-trigger').hidden = true;
   }));
 
+  document.querySelectorAll('[data-select-video]').forEach(button=>button.addEventListener('click',()=>{
+    document.querySelectorAll('[data-video-panel]').forEach(panel=>{const active=panel.dataset.videoPanel===button.dataset.selectVideo;panel.hidden=!active;if(!active)panel.querySelector('video').pause();});
+    document.querySelectorAll('[data-select-video]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  }));
+
   const dialog = $('#photo-dialog');
   const gallery = [...document.querySelectorAll('[data-gallery]')];
   let photoIndex = 0;
