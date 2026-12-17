@@ -1,5 +1,7 @@
 # Sierras Cabañas
 
+Para retomar desde otra computadora o chat de Codex, leer primero [CONTEXTO-PARA-RETOMAR.md](CONTEXTO-PARA-RETOMAR.md), con los enlaces, decisiones de diseño actuales, estado del panel y límites de la muestra pública.
+
 Para compartir la **versión visual de revisión en GitHub Pages**, leer [GITHUB-PAGES.md](GITHUB-PAGES.md). Esa muestra identifica las fechas como ejemplos y no conecta el panel PHP. La aplicación completa descrita debajo conserva la gestión real de ocupaciones.
 
 Web sobre Hartfield, con siete fichas, galerías, videos locales y un calendario personalizado dentro de cada alojamiento. El huésped selecciona fechas, personas y notas en esa misma ficha. Las consultas se preparan en WhatsApp sólo si todas las noches están disponibles. Panel sencillo para marcar ocupaciones; sin cotizador, cobros ni reservas automáticas.
